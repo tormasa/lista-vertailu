@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Listojen vertailu</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="stylesheet" href="./style.css">
+        <!-- Load Lucide Icons for better clarity, specifically the Copy icon -->
+        <script src="https://unpkg.com/lucide@latest"></script>
+    </head>
+    <body class="bg-gray-50 min-h-screen p-4 sm:p-8">
+
+        <div class="max-w-6xl mx-auto">
+            <header class="text-center mb-10">
+                <h1 class="text-4xl font-extrabold text-gray-800 mb-2">Listojen vertailu</h1>
+            </header>
+
+            <!-- Message Box moved here. min-h-[1.5rem] reserves space for one line of text to prevent layout shift. -->
+            <p id="messageBox" class="text-center text-sm text-blue-600 mt-4 mb-4 min-h-[1.5rem]"></p>
+
+            <!-- Results Section -->
+            <div id="resultsContainer" class="hidden">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Vertailun tulokset</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Unique to A -->
+                    <div class="bg-red-50 p-6 rounded-xl shadow-lg border border-red-300">
+                        <h3 class="text-2xl font-semibold text-red-700 mb-3 flex justify-between items-center">
+                            <div class="flex items-center">
+                            Vain A-listalla
+                            <button onclick="copyResult('resultUniqueA')" class="ml-3 text-red-500 hover:text-red-700 transition duration-150 focus:outline-none p-1 rounded-md">
+                                <!-- Lucide Copy Icon -->
+                                <i data-lucide="copy" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                            <span id="countUniqueA" class="text-sm font-medium bg-red-200 text-red-800 px-3 py-1 rounded-full">0 riviä</span>
+                        </h3>
+                        <pre id="resultUniqueA" class="whitespace-pre-wrap text-gray-700 h-64 overflow-y-scroll p-3 bg-white rounded-md border border-red-100"></pre>
+                    </div>
+
+                    <!-- Intersection (In Both) -->
+                    <div class="bg-gray-100 p-6 rounded-xl shadow-lg border border-gray-300">
+                        <h3 class="text-2xl font-semibold text-gray-700 mb-3 flex justify-between items-center">
+                            <div class="flex items-center">
+                            Molemmissa
+                            <button onclick="copyResult('resultIntersection')" class="ml-3 text-gray-500 hover:text-gray-700 transition duration-150 focus:outline-none p-1 rounded-md">
+                                <!-- Lucide Copy Icon -->
+                                <i data-lucide="copy" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                            <span id="countIntersection" class="text-sm font-medium bg-gray-300 text-gray-800 px-3 py-1 rounded-full">0 riviä</span>
+                        </h3>
+                        <pre id="resultIntersection" class="whitespace-pre-wrap text-gray-700 h-64 overflow-y-scroll p-3 bg-white rounded-md border border-gray-100"></pre>
+                    </div>
+
+                    <!-- Unique to B -->
+                    <div class="bg-green-50 p-6 rounded-xl shadow-lg border border-green-300">
+                        <h3 class="text-2xl font-semibold text-green-700 mb-3 flex justify-between items-center">
+                            <div class="flex items-center">
+                            Vain B-listalla
+                            <button onclick="copyResult('resultUniqueB')" class="ml-3 text-green-500 hover:text-green-700 transition duration-150 focus:outline-none p-1 rounded-md">
+                                <!-- Lucide Copy Icon -->
+                                <i data-lucide="copy" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                            <span id="countUniqueB" class="text-sm font-medium bg-green-200 text-green-800 px-3 py-1 rounded-full">0 riviä</span>
+                        </h3>
+                        <pre id="resultUniqueB" class="whitespace-pre-wrap text-gray-700 h-64 overflow-y-scroll p-3 bg-white rounded-md border border-green-100"></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compare Button -->
+            <div class="text-center mb-10 button-container">
+                <button id="compareButton" onclick="compareLists()"
+                    class="px-10 py-4 bg-blue-600 text-white font-bold text-lg rounded-full shadow-xl hover:bg-blue-700 transition duration-200 focus:outline-none focus:ring-4 focus:ring-blue-300 transform hover:scale-105 active:scale-95">
+                    Vertaile
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <!-- List A Input -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-red-200/50">
+                    <label for="listA" class="block text-xl font-semibold text-red-600 mb-2">A-Lista</label>
+                    <textarea id="listA" rows="15" class="w-full p-4 border border-red-300 rounded-lg focus:ring-red-500 focus:border-red-500 transition duration-150 resize-none" placeholder="Esimerkiksi:&#10;Aarne&#10;Bertta&#10;Celcius&#10;Daavid"></textarea>
+                </div>
+
+                <!-- List B Input -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-green-200/50">
+                    <label for="listB" class="block text-xl font-semibold text-green-600 mb-2">B-Lista</label>
+                    <textarea id="listB" rows="15" class="w-full p-4 border border-green-300 rounded-lg focus:ring-green-500 focus:border-green-500 transition duration-150 resize-none" placeholder="Esimerkiksi:&#10;Aarne&#10;Bertta&#10;Celcius&#10;Daavid"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Link the external JavaScript file -->
+        <script src="./script.js"></script>
+    </body>
+</html>
