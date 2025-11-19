@@ -83,6 +83,8 @@ function compareLists() {
     }
 }
 
+let toastTimer = null;
+
 function showToast(message, type = "success") {
     const toast = document.getElementById('toast');
     toast.textContent = message;
@@ -97,7 +99,11 @@ function showToast(message, type = "success") {
     toast.classList.remove('opacity-0');
     toast.classList.add('opacity-100');
 
-    setTimeout(() => {
+    if (toastTimer) {
+        clearTimeout(toastTimer);
+    }
+
+    toastTimer = setTimeout(() => {
         toast.classList.remove('opacity-100');
         toast.classList.add('opacity-0');
     }, 2000);
