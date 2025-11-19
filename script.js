@@ -31,7 +31,7 @@ function compareLists() {
     const setB = processInput(textB);
 
     if (setA.size === 0 || setB.size === 0) {
-        showMessage("Ei vertailtavaa", 'text-red-500');
+        showToast("Ei vertailtavaa", "error");
         document.getElementById('resultsContainer').classList.add('hidden');
         return;
     }
@@ -74,7 +74,7 @@ function compareLists() {
     document.getElementById('countUniqueB').textContent = `${uniqueB.size} items`;
 
     document.getElementById('resultsContainer').classList.remove('hidden');
-    showMessage("Vertailu valmis!", 'text-green-600');
+    showToast("Vertailu valmis!");
 
     // This call is crucial to render the Lucide icons inside the results container
     // which was previously hidden.
@@ -83,17 +83,24 @@ function compareLists() {
     }
 }
 
-// Function to display temporary messages (e.g., for copy confirmation)
-function showMessage(text, colorClass) {
-    const msgBox = document.getElementById('messageBox');
-    msgBox.textContent = text;
-    // We combine the base classes with the dynamic color class
-    msgBox.className = `${MESSAGE_BOX_BASE_CLASSES} ${colorClass}`;
+function showToast(message, type = "success") {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+
+    // reset color
+    toast.classList.remove("bg-green-600", "bg-red-600", "bg-gray-800");
+
+    if (type === "success") toast.classList.add("bg-green-600");
+    else if (type === "error") toast.classList.add("bg-red-600");
+    else toast.classList.add("bg-gray-800");
+
+    toast.classList.remove('opacity-0');
+    toast.classList.add('opacity-100');
+
     setTimeout(() => {
-        msgBox.textContent = '';
-        // When clearing, we reset to the base classes plus the default blue color
-        msgBox.className = `${MESSAGE_BOX_BASE_CLASSES} text-blue-600`;
-    }, 5000);
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+    }, 2000);
 }
 
 // New function to copy the content of a specific result element
@@ -102,7 +109,7 @@ function copyResult(elementId) {
     const textToCopy = el.textContent;
 
     if (!textToCopy.trim()) {
-        showMessage('Nothing to copy. The list is empty.', 'text-yellow-600');
+        showToast('Ei kopioitavaa', "error");
         return;
     }
 
@@ -121,13 +128,13 @@ function copyResult(elementId) {
     try {
         const successful = document.execCommand('copy');
         if (successful) {
-            showMessage(`Kopioitiin '${category}' leikepöydälle!`, 'text-blue-600');
+            showToast(`Kopioitiin '${category}' leikepöydälle!`);
         } else {
-            showMessage('Kopiointi epäonnistui.', 'text-red-500');
+            showToast('Kopiointi epäonnistui.', "error");
         }
     } catch (err) {
         console.error('Copy command failed:', err);
-        showMessage('Kopiointi epäonnistui.', 'text-red-500');
+        showToast('Kopiointi epäonnistui.', "error");
     }
     document.body.removeChild(tempTextarea);
 }
