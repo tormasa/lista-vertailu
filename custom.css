@@ -1,0 +1,20 @@
+/* Custom styles for better scrollbar visibility in text areas */
+textarea::-webkit-scrollbar {
+    width: 8px;
+}
+textarea::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1; /* slate-300 */
+    border-radius: 4px;
+}
+textarea {
+    /* Enforcing the Inter font specifically for text areas, complementing Tailwind's use of it */
+    font-family: 'Inter', monospace;
+}
+/* Custom blue for the button/focus - reserved for potential overrides, though Tailwind utility classes are currently preferred */
+.primary-bg {
+    background-color: #2563eb; /* blue-700 */
+}
+
+.button-container {
+    margin-top: 30px;
+}
